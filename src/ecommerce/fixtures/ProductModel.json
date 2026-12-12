@@ -1,0 +1,359 @@
+[
+{
+    "model": "ecommerce.productmodel",
+    "pk": 1,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Laptop",
+        "price": 20000.0,
+        "description": "Lap Top para tareas básicas, ideal para estudiantes o para hogar.",
+        "seller": "hp",
+        "color": "gris",
+        "product_dimensions": "50 x 40 x 10 cm, 5kg",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 4,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Silla Gamer",
+        "price": 8000.0,
+        "description": "",
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 5,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Escritorio con Altura Ajustable",
+        "price": 10000.0,
+        "description": "",
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 6,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Soporte para audífonos",
+        "price": 500.0,
+        "description": "",
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 8,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Laptop Gamer",
+        "price": 50000.0,
+        "description": "Laptop con procesador de alto rendimiento, memoria RAM de 16 GB, tarjeta de gráficos",
+        "seller": "DELL",
+        "color": "Negro",
+        "product_dimensions": "40* 50 * 10 cm  6 kg",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 9,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Laptop MacBook Air",
+        "price": 30000.0,
+        "description": "",
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 12,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:27:43.173Z",
+        "updated": "2026-12-11T23:27:43.175Z",
+        "publish_timestamp": null,
+        "title": "Producto 2",
+        "price": 199.99,
+        "description": "Es una prueba",
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 13,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 1",
+        "price": 199.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 14,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 2",
+        "price": 299.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 15,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 3",
+        "price": 399.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 16,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 4",
+        "price": 499.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 17,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 5",
+        "price": 599.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 18,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 6",
+        "price": 699.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 19,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 7",
+        "price": 799.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 20,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 8",
+        "price": 899.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 21,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 9",
+        "price": 999.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 22,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-11T23:46:34.896Z",
+        "updated": "2026-12-11T23:46:34.896Z",
+        "publish_timestamp": null,
+        "title": "Producto 10",
+        "price": 1099.9,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": null
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 23,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-12T00:55:41.681Z",
+        "updated": "2026-12-12T00:55:41.681Z",
+        "publish_timestamp": null,
+        "title": "Productos test slug",
+        "price": 199.99,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": "productos-test-slug"
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 24,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-12T00:57:16.771Z",
+        "updated": "2026-12-12T00:57:16.771Z",
+        "publish_timestamp": null,
+        "title": "Productos test slug",
+        "price": 199.99,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": "productos-test-slug - 2"
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 25,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-12T00:57:34.276Z",
+        "updated": "2026-12-12T00:57:34.276Z",
+        "publish_timestamp": null,
+        "title": "Productos test slug",
+        "price": 199.99,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": "productos-test-slug - 3"
+    }
+},
+{
+    "model": "ecommerce.productmodel",
+    "pk": 26,
+    "fields": {
+        "state": "BR",
+        "timestamp": "2026-12-12T00:58:01.100Z",
+        "updated": "2026-12-12T00:58:01.100Z",
+        "publish_timestamp": null,
+        "title": "Productos test slug",
+        "price": 199.99,
+        "description": null,
+        "seller": "",
+        "color": "",
+        "product_dimensions": "",
+        "slug": "productos-test-slug - 4"
+    }
+}
+]
