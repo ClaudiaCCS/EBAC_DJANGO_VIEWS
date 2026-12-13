@@ -1,0 +1,7 @@
+
+<form method = "POST" action = "."> 
+    {% csrf_token %}
+    <p>¿ Estás seguro que quieres eliminar "{{object.title}}"?</p>
+    <input type = "submit" value = "Eliminar">
+    
+</form>
