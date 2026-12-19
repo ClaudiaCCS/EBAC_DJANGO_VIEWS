@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compra confirmada | Mi Tienda</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf8fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f4dce5, #ead2dc);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #713e55;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #765968;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .confirmacion {
+            background: white;
+            border: 1px solid #f0e1e7;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(120, 70, 90, 0.10);
+        }
+
+        .mensaje-exito {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icono-exito {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: #f4dce5;
+            color: #81415e;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .mensaje-exito h2 {
+            color: #713e55;
+            margin-bottom: 10px;
+        }
+
+        .mensaje-exito p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .numero-pedido {
+            background-color: #fdf3f7;
+            border: 1px solid #ead2dc;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .numero-pedido h3 {
+            color: #81415e;
+            font-size: 21px;
+        }
+
+        .seccion {
+            margin-bottom: 28px;
+        }
+
+        .seccion h3 {
+            color: #713e55;
+            border-bottom: 1px solid #ead2dc;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .dato {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .producto {
+            background-color: #fffafd;
+            border: 1px solid #f0e1e7;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .producto h4 {
+            color: #81415e;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .producto p {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .subtotal {
+            color: #a65d7b !important;
+            font-weight: bold;
+        }
+
+        .resumen-total {
+            background: #f4dce5;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .resumen-total h2 {
+            color: #713e55;
+            font-size: 25px;
+        }
+
+        .estado {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+        }
+
+        .estado strong {
+            color: #81415e;
+        }
+
+        .acciones {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #a65d7b;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #81415e;
+        }
+
+        footer {
+            background-color: #713e55;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .confirmacion {
+                padding: 25px 18px;
+            }
+
+            .resumen-total h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi Tienda</h1>
+        <p>Gracias por confiar en nosotros</p>
+    </header>
+
+    <main>
+
+        <section class="confirmacion">
+
+            <div class="mensaje-exito">
+
+                <div class="icono-exito">✓</div>
+
+                <h2>¡Gracias por tu compra!</h2>
+
+                <p>
+                    Tu pedido ha sido registrado correctamente.
+                    A continuación encontrarás el resumen de tu compra.
+                </p>
+
+            </div>
+
+            <div class="numero-pedido">
+                <h3>Pedido #{{ pedido.id }}</h3>
+            </div>
+
+            <section class="seccion">
+
+                <h3>Información del comprador</h3>
+
+                <p class="dato">
+                    <strong>Nombre:</strong>
+                    {{ pedido.customer_name }}
+                </p>
+
+                <p class="dato">
+                    <strong>Correo:</strong>
+                    {{ pedido.customer_email }}
+                </p>
+
+                <p class="dato">
+                    <strong>Dirección de envío:</strong>
+                    {{ pedido.shipping_address }}
+                </p>
+
+            </section>
+
+            <section class="seccion">
+
+                <h3>Productos adquiridos</h3>
+
+                {% for detalle in detalles %}
+
+                    <article class="producto">
+
+                        <h4>{{ detalle.product_title }}</h4>
+
+                        <p>
+                            Precio unitario:
+                            ${{ detalle.unit_price|floatformat:2 }}
+                        </p>
+
+                        <p>
+                            Cantidad: {{ detalle.quantity }}
+                        </p>
+
+                        <p class="subtotal">
+                            Subtotal:
+                            ${{ detalle.subtotal|floatformat:2 }}
+                        </p>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="dato">
+                        No hay productos registrados en este pedido.
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+            <div class="resumen-total">
+
+                <h2>
+                    Total de compra:
+                    ${{ pedido.total|floatformat:2 }}
+                </h2>
+
+            </div>
+
+            <p class="estado">
+                Estado del pedido:
+                <strong>{{ pedido.get_status_display }}</strong>
+            </p>
+
+            <div class="acciones">
+
+                <a href="{% url 'lista_productos' %}" class="boton">
+                    ← Regresar a la tienda
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mi Tienda | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>

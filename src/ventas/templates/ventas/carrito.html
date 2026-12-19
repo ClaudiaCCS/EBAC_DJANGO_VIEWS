@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito | Mi Tienda</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf8fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f4dce5, #ead2dc);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #713e55;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #765968;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .titulo {
+            color: #713e55;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .producto-carrito {
+            background: white;
+            border: 1px solid #f0e1e7;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(120, 70, 90, 0.08);
+        }
+
+        .producto-carrito h2 {
+            color: #81415e;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .detalle {
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .subtotal {
+            color: #a65d7b;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        .resumen {
+            background: white;
+            border: 1px solid #ead2dc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: right;
+            box-shadow: 0 4px 15px rgba(120, 70, 90, 0.08);
+        }
+
+        .total {
+            color: #713e55;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .boton {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        .boton-comprar {
+            background-color: #a65d7b;
+            color: white;
+        }
+
+        .boton-comprar:hover {
+            background-color: #81415e;
+        }
+
+        .boton-seguir {
+            background-color: #ead2dc;
+            color: #713e55;
+        }
+
+        .boton-seguir:hover {
+            background-color: #dfbdcc;
+        }
+
+        .carrito-vacio {
+            background: white;
+            text-align: center;
+            padding: 45px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(120, 70, 90, 0.08);
+        }
+
+        .carrito-vacio p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background-color: #713e55;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones .boton {
+                width: 100%;
+            }
+
+            .resumen {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi Tienda</h1>
+        <p>Tu selección de productos está aquí</p>
+    </header>
+
+    <main>
+
+        <h2 class="titulo">🛒 Mi carrito de copras</h2>
+
+        {% if elementos_carrito %}
+
+            {% for elemento in elementos_carrito %}
+
+                <article class="producto-carrito">
+
+                    <h2>{{ elemento.producto.title }}</h2>
+
+                    <p class="detalle">
+                        Precio unitario:
+                        ${{ elemento.producto.price|floatformat:2 }}
+                    </p>
+
+                    <p class="detalle">
+                        Cantidad: {{ elemento.cantidad }}
+                    </p>
+
+                    <p class="subtotal">
+                        Subtotal: ${{ elemento.subtotal|floatformat:2 }}
+                    </p>
+
+                </article>
+
+            {% endfor %}
+
+            <section class="resumen">
+
+                <h2 class="total">
+                    Total: ${{ total|floatformat:2 }}
+                </h2>
+
+                <div class="acciones">
+
+                    <a href="{% url 'lista_productos' %}"
+                       class="boton boton-seguir">
+                        ← Seguir comprando
+                    </a>
+
+                    <a href="{% url 'procesar_pedido' %}"
+                       class="boton boton-comprar">
+                        Proceder al pago →
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <section class="carrito-vacio">
+
+                <h2>¡Tu carrito está vacío!</h2>
+
+                <p>
+                    Todavía no has agregado productos.
+                    Explora nuestro catálogo y encuentra lo que buscas.
+                </p>
+
+                <a href="{% url 'lista_productos' %}"
+                   class="boton boton-comprar">
+                    Explorar productos
+                </a>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Mi Tienda | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
+

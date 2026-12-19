@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar compra | Mi Tienda</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf8fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f4dce5, #ead2dc);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #713e55;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #765968;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .formulario-contenedor {
+            background: white;
+            border: 1px solid #f0e1e7;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(120, 70, 90, 0.10);
+        }
+
+        .formulario-contenedor h2 {
+            color: #713e55;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .introduccion {
+            text-align: center;
+            color: #777;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .campo {
+            margin-bottom: 22px;
+        }
+
+        .campo label {
+            display: block;
+            color: #81415e;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .campo input,
+        .campo textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e4cbd6;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            color: #444;
+            background-color: #fff;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus {
+            outline: none;
+            border-color: #a65d7b;
+            box-shadow: 0 0 5px rgba(166, 93, 123, 0.25);
+        }
+
+        .campo textarea {
+            resize: vertical;
+        }
+
+        .campo ul.errorlist {
+            color: #b42318;
+            font-size: 13px;
+            margin: 8px 0 0 20px;
+        }
+
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        .boton-confirmar {
+            background-color: #a65d7b;
+            color: white;
+        }
+
+        .boton-confirmar:hover {
+            background-color: #81415e;
+        }
+
+        .boton-regresar {
+            background-color: #ead2dc;
+            color: #713e55;
+        }
+
+        .boton-regresar:hover {
+            background-color: #dfbdcc;
+        }
+
+        footer {
+            background-color: #713e55;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .formulario-contenedor {
+                padding: 25px 20px;
+            }
+
+            .acciones {
+                flex-direction: column-reverse;
+            }
+
+            .acciones .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi Tienda</h1>
+        <p>Estamos a un paso de completar tu compra</p>
+    </header>
+
+    <main>
+
+        <section class="formulario-contenedor">
+
+            <h2>💗 Finalizar compra</h2>
+
+            <p class="introduccion">
+                Completa tus datos para procesar tu pedido.
+                Verifica que la información sea correcta.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="campo">
+
+                        {{ field.label_tag }}
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <div class="campo">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="acciones">
+
+                    <a href="{% url 'ver_carrito' %}"
+                       class="boton boton-regresar">
+                        ← Regresar al carrito
+                    </a>
+
+                    <button type="submit"
+                            class="boton boton-confirmar">
+                        Confirmar compra →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mi Tienda | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>

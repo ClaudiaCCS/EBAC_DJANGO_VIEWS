@@ -19,12 +19,14 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+
 urlpatterns = [
     path("up/", include("up.urls")),
     path("", include("pages.urls")),
     path("ecommerce/", include("ecommerce.urls")),
     path("products/", include("products.urls")),
     path("admin/", admin.site.urls),
+    path('ventas/', include('ventas.urls')),
 ]
 if not settings.TESTING:
     urlpatterns = [
